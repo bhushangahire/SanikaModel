@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Sanika Ahire — Portfolio</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e6e1d8;
+    --accent: #8a6a3b;
+    --card: #ffffff;
+    --max: 1100px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: 0.5px; }
+  h2 { font-size: 1.7rem; margin: 0 0 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: 4px; }
+  h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 0.75rem auto 0;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--max); margin: 0 auto; padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { font-family: Georgia, serif; font-size: 1.2rem; letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--ink); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero {
+    min-height: 80vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, #f3ece0 0%, var(--bg) 100%);
+  }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 0; letter-spacing: 6px; }
+  .hero p { color: var(--muted); margin-top: 1rem; letter-spacing: 3px; font-size: 0.9rem; text-transform: uppercase; }
+
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  /* About */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .about-grid p { color: var(--muted); }
+  .stats {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 2rem;
+  }
+  .stats h3 { margin: 0 0 1rem; font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; }
+  .stats dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; margin: 0; }
+  .stats dt { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+  .stats dd { margin: 0 0 0.5rem; font-size: 1rem; }
+  .stats .note { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* Interests */
+  .interests { background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .chip {
+    border: 1px solid var(--line);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    background: var(--bg);
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  @media (max-width: 720px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+  .photo {
+    aspect-ratio: 3 / 4;
+    background: #ddd;
+    background-size: cover; background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo.placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #e8e2d5 0%, #d4cab5 100%);
+    color: #fff; font-family: Georgia, serif; font-size: 2rem;
+  }
+  .gallery-note { text-align: center; color: var(--muted); margin-top: 1.5rem; font-size: 0.9rem; }
+
+  /* Contact / Inquiry */
+  .contact { background: #fff; border-top: 1px solid var(--line); }
+  .contact p.lead { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 2.5rem; }
+  form { max-width: 600px; margin: 0 auto; display: grid; gap: 1rem; }
+  label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 0.4rem; }
+  input, textarea, select {
+    width: 100%; padding: 0.75rem; border: 1px solid var(--line); background: var(--bg);
+    font-family: inherit; font-size: 1rem; border-radius: 0;
+  }
+  input:focus, textarea:focus, select:focus { outline: 1px solid var(--accent); }
+  textarea { min-height: 140px; resize: vertical; }
+  button {
+    background: var(--ink); color: #fff; border: none; padding: 1rem 2rem;
+    text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: var(--accent); }
+  .gating-notice {
+    text-align: center; font-size: 0.8rem; color: var(--muted);
+    background: #f3ece0; padding: 1rem; margin-bottom: 2rem; border-left: 3px solid var(--accent);
+  }
+
+  footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">SANIKA AHIRE</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>SANIKA AHIRE</h1>
+  <p>Young Model · Portfolio</p>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2>Introduction</h2>
+    <div class="about-grid">
+      <div>
+        <p>Sanika is a young model with a passion for performance, fashion, and storytelling through the camera. She has experience in editorial photography, runway, and commercial work, and is represented with the involvement of her parents at every stage.</p>
+        <p>All bookings, communications, and on-set arrangements are handled by her parent/guardian. We work with vetted agencies, photographers, and production teams that follow industry-standard safeguards for minors.</p>
+      </div>
+      <div class="stats">
+        <h3>Quick Facts</h3>
+        <dl>
+          <dt>Age</dt><dd>9</dd>
+          <dt>Height</dt><dd>4'3"</dd>
+          <dt>Eye Color</dt><dd>Brown</dd>
+          <dt>Hair Color</dt><dd>Brown</dd>
+          <dt>Hair Length</dt><dd>Long</dd>
+          <dt>Location</dt><dd>USA</dd>
+        </dl>
+        <div class="note">Additional sizing details (measurements, shoe size, wardrobe) are shared privately with verified agencies and casting professionals on request through the inquiry form below.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="interests">
+  <div class="container">
+    <h2>Interests</h2>
+    <div class="chips">
+      <span class="chip">Editorial</span>
+      <span class="chip">Catwalk</span>
+      <span class="chip">Commercial</span>
+      <span class="chip">Hair Modeling</span>
+      <span class="chip">TV &amp; Film Extras</span>
+      <span class="chip">Print</span>
+      <span class="chip">Influencing (Parent-Managed)</span>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <div class="photo placeholder">1</div>
+      <div class="photo placeholder">2</div>
+      <div class="photo placeholder">3</div>
+      <div class="photo placeholder">4</div>
+      <div class="photo placeholder">5</div>
+      <div class="photo placeholder">6</div>
+    </div>
+    <p class="gallery-note">Replace the placeholders by setting <code>background-image</code> on each <code>.photo</code> div, or swap them for <code>&lt;img&gt;</code> tags.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2>Inquiries</h2>
+    <p class="lead">All inquiries are reviewed by Sanika's parent/guardian. For agency representation, casting calls, or collaboration requests, please use the form below.</p>
+
+    <div class="gating-notice">
+      This form sends a message to the parent/guardian's email. Sanika does not receive direct messages from this site.
+    </div>
+
+    <form action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
+      <div>
+        <label for="org">Agency / Company</label>
+        <input id="org" name="organization" type="text" required />
+      </div>
+      <div>
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" required />
+      </div>
+      <div>
+        <label for="email">Email Address</label>
+        <input id="email" name="_replyto" type="email" required />
+      </div>
+      <div>
+        <label for="role">Role / Inquiry Type</label>
+        <select id="role" name="role">
+          <option>Agency representation</option>
+          <option>Casting call</option>
+          <option>Editorial / Print</option>
+          <option>Commercial / Brand</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="message">Project Details</label>
+        <textarea id="message" name="message" placeholder="Include project type, shoot dates, location, usage rights, and any on-set safeguards for minors." required></textarea>
+      </div>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="year"></span> Sanika Ahire. Managed by parent/guardian. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
